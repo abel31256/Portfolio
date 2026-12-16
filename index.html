@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+<body>
+  <header class="site-header" id="header">
+  <p class="site-name"> <span class="header-span-1"></span> <span class="header-span-2">A</span>E</p>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul class="nav-list" type="none">
+      <li class="nav-item"><a class="nav-link" href="#home">
+        <i class="logo" data-lucide="house" aria-hidden="true"></i><span>Home</span></a>
+      </li>
+      <li class="nav-item"><a class="nav-link" href="#about"> <i class="logo" data-lucide="user-round" aria-hidden="true"></i>
+    <span>About</span></a></li>
+      <li class="nav-item"><a class="nav-link" href="#skills"><i class="logo" data-lucide="code-xml" aria-hidden="true"></i>
+    <span>Skills</span></a></li>
+      <li class="nav-item"><a class="nav-link" href="#projects"><i class="logo" data-lucide="folder-kanban" aria-hidden="true"></i>
+    <span>Projects</span></a></li>
+      <li class="nav-item"><a class="nav-link" href="#contact"><i class="logo" data-lucide="mail" aria-hidden="true"></i>
+    <span>Contact</span></a></li>
+    </ul>
+  </nav>
+  
+</header>
+
+<main class="main-content">
+  <section class="hero-section" id="home">
+    <p class="pill">Hi, I’m Abel Eyayu</p>
+
+    <div class="hero-container">
+      <div class="hero-copy">
+        <h1 class="hero-title">Learning, building, and solving problems with code.</h1>
+
+        <p class="hero-description">
+          I’m a software engineering student who enjoys turning ideas into useful,
+          thoughtful software. I’m learning something new with every project and
+          sharing that journey here.
+        </p>
+        <div class="hero-actions">
+          <a class="btn hero-link-primary" href="#projects">
+            View my projects
+          </a>
+          <a class="btn hero-link-secondary" href="#contact">
+            Get in touch
+          </a>
+          <a class="btn hero-link-tertiary" href="#contact">
+              <i class="logo" data-lucide="download" aria-hidden="true"></i>
+  <span>Download CV</span>
+          </a>
+        </div>
+        <ul>
+          <li><span>GitHub</span></li>
+          <li><span>Email</span></li>
+        </ul>
+      </div>
+
+      <img
+        class="hero-image"
+        src="photo_2026-12-06_11-07-56.jpg"
+        alt="Portrait of Abel Eyayu"
+      >
+    </div>
+  </section>
+
+  <section class="about-section" id="about">
+    <p class="pill">About me</p>
+    <h2 class="about-title">
+      A bit more about me.
+    </h2>
+   <div class="about-text">
+     <p >
+      I'm Abel, and i study software engineering in Bahir Dar.Most of what i know comes from classes,practice, and trying things until they work(or break). 
+    </p>
+    <p>
+     This portfolio started as an assignment, but it's become a place where I can practice and keep track of my progress. I'm not an expert yet, and I'd rather be honest about that than pretend.
+    </p>
+   </div>
+    <div class="grid grid-2 about-cards">
+      
+    <div class="card">
+      <p>
+        <i class="card-logo" data-lucide="graduation-cap" aria-hidden="true"></i>
+      </p>
+      <h3>What I'm studying</h3>
+      <p>Programming basics, web development, and how software is built.</p>
+    </div>
+    <div class="card">
+      <p><i class="card-logo" data-lucide="lightbulb" aria-hidden="true"></i></p>
+      <h3>How i learn</h3>
+      <p>By building small things, making mistakes, and fixing them.</p>
+    </div>
+    <div class="card">
+      <p><i class="card-logo" data-lucide="heart" aria-hidden="true"></i></p>
+      <h3>What i enjoy</h3>
+      <p>The moment a stubborn bug finally gets fixed.</p>
+    </div>
+    <div class="card">
+      <p><i class="card-logo" data-lucide="target" aria-hidden="true"></i></p>
+      <h3>What's next</h3>
+      <p>Getting better step by step and taking on bigger projects.</p>
+    </div>
+    </div>
+  </section>  
+  <section id="skills">
+      <p class="pill">Skills</p>
+      <h2>Skills and technologies</h2>
+      <p class="lead">The languages and tools I’ve been learning and using in my studies and projects.</p>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Web development</h3>
+          <p class="sub">Building for browser</p>
+          <div class="chips">
+            <span class="chip"><span class="icon icon-html">&lt;/&gt;</span> HTML</span>
+            <span class="chip"><span class="icon icon-css">#</span> CSS</span>
+            <span class="chip"><span class="icon icon-js">JS</span> Javascript</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Programming languages</h3>
+          <p class="sub">Core problem solving</p>
+          <div class="chips">
+            <span class="chip">
+              <span class="icon icon-cpp"> C++</span>
+              c++</span>
+            <span class="chip">
+              <span class="icon icon-java"></span>  Java</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Tools and concepts</h3>
+          <p class="sub">Working with code and systems</p>
+          <div class="chips">
+            <span class="chip"><span class="icon icon-git"></span> Git</span>
+            <span class="chip"><span class="icon-gh"></span> GitHub</span>
+            <span class="chip"><span class="icon icon-ea"></span> Enterprise Architecture</span>
+          </div>
+        </div>
+       
+      </div>
+      
+  </section>
+  <section class="projects" id="projects">
+    <p class="pill">Projects</p>
+    <h2>Things I've built so far.</h2>
+    <p class="lead">A few projects from my studies and practice. Each one taught me something new.</p>
+    <div class="grid grid-3">
+     
+      <div class="card project">
+        <div class="thumb">
+          <img src="Screenshot 2026-12-12 131215.png" alt="">
+        </div>
+        <div class="project-body">
+          <h3>Simple Calculator</h3>
+          <p>A simple calculator for everyday math, with a clean interface and quick, accurate results.</p>
+        </div>
+        <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+        <div class="project-links"><a class="btn hero-link-primary" href="#">Live demo</a><a class="btn btn-line" href="#">Code</a></div>
+      </div>
+       <div class="card project">
+        <div class="thumb">
+          <img src="Screenshot 2026-12-04 211421.png" alt="">
+        </div>
+        <div class="project-body">
+          <h3>Rock Paper Scissors</h3>
+          <p>A classic game where you play against the computer. Choose rock, paper, or scissors and see who wins.</p>
+        </div>
+        <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+       <div class="project-links"><a class="btn hero-link-primary" href="#">Live demo</a><a class="btn btn-line" href="#">Code</a></div>
+      </div>
+      <div class="card project">
+         <div class="thumb">
+          <img src="" alt="">
+         </div>
+         <div class="project-body">
+          <h3></h3>
+          <p></p>
+        </div>
+       <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+        <div class="project-links"><a class="btn hero-link-primary" href="#">Live demo</a><a class="btn btn-line" href="#">Code</a></div>
+      </div>
+     <div class="card project">
+         <div class="thumb">
+          <img src="" alt="">
+         </div>
+         <div class="project-body">
+          <h3></h3>
+          <p></p>
+        </div>
+        <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+        <div class="project-links"><a class="btn hero-link-primary" href="#">Live demo</a><a class="btn btn-line" href="#">Code</a></div>
+      </div>
+    </div>
+    <p class="more"><a href="#">See more on GitHub</a></p>
+  </section>
+  
+  <section id="contact" class="contact">
+     <p class="pill">contact</p>
+              <h2>Get in touch</h2>
+               <p class="lead">Have a question or want to say hi? Send me a message and I’ll reply as soon as I can.</p>
+      
+      <div class="grid grid-2">
+          <a class="card contact-card" href="mailto:you@example.com">
+       
+        <div><strong>Email</strong><span>you@example.com</span></div>
+      </a>
+       <a class="card contact-card" href="https://github.com/">
+       
+        <div><strong>GitHub</strong><span>github.com/your-username</span></div>
+      </a>
+       <a class="card contact-card" href="https://www.linkedin.com/">
+        
+        <div><strong>LinkedIn</strong><span>linkedin.com/in/your-name</span></div>
+      </a>
+
+      </div>
+      <form class="card contact-form" id="contactForm" novalidate>
+      <h3>Send me a message</h3>
+      <div class="field"><label for="cf-name">Name</label><input id="cf-name" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="cf-email">Your email</label><input id="cf-email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="cf-msg">Message</label><textarea id="cf-msg" rows="5" required></textarea></div>
+      <button class="btn hero-link-primary" type="submit">Send message</button>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+      </section>
+    </main>
+
+
+    <script>
+  lucide.createIcons();
+</script>
+
+</body>
+</html>
