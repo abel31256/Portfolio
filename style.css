@@ -2,10 +2,29 @@
     font-family:"Inter",system-ui,sans-serif;
 }
 body{
-    line-height:1.6;
-    color: rgb(17, 24, 39); 
+  margin:0;
+  line-height:1.6;
+  color: #0f172a;
+  background-color: white;
+  background-image:
+     radial-gradient(60rem 40rem at 85% -10%, rgba(139, 92, 246, 0.24), transparent 60%),
+    radial-gradient(50rem 36rem at -10% 25%, rgba(34, 211, 238, 0.16), transparent 60%);
+  background-attachment:fixed;
 }
-
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.5;
+  background-image:
+    linear-gradient( 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0,#000 10%,transparent 70%);
+  mask-image:radial-gradient(ellipse at 50% 0,#000 10%,transparent 70%);
+}
 .site-header{
     display: flex;
     flex-wrap:wrap;
@@ -86,6 +105,24 @@ section{
     background: rgb(239, 246, 255); 
     border-radius: 200px;
 }
+.pill{
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem
+}
+.pill::before{
+  content:"";
+  width:.5rem;
+  height:.5rem;
+  border-radius:50%;
+  background:#34d399;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}
+  70%{box-shadow:0 0 0 .6rem rgba(52,211,153,0)}
+  100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}
+}
 h1,h2{
     margin:0 0 1rem;line-height:1.2;font-weight:600;letter-spacing:-.01em;
 }
@@ -94,6 +131,11 @@ h1{
 }
 h2{
     font-size:clamp(1.6rem,4vw,2.2rem);
+}
+.lead{max-width:38rem;
+    margin:0 0 1.5rem;
+    font-size:1.1rem;
+    color:rgb(154, 168, 199)
 }
 .hero-section{
    padding-top: 3rem; 
@@ -127,12 +169,15 @@ h2{
     display:inline-block;
     padding:.7rem 1.1rem;
     border-radius:8px;text-decoration:none;
-    font-weight:500;font-size:.95rem
+    font-weight:500;font-size:.95rem;
+    
 }
 .hero-link-primary{
     background-color: black;
     color: white;
     border:solid;
+    box-shadow:0 0 28px rgba(34, 211, 238, 0.35);
+    transition:transform .2s,box-shadow .2s;
 }
 
 .hero-link-secondary{
@@ -147,29 +192,47 @@ h2{
     padding-left:.4rem;
     padding-right:.4rem;
 }
-/*.hero-link-primary:hover{
-
-}*/
+.hero-link-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 40px rgba(139,92,246,.5)
+}
 .hero-link-secondary:hover{
     border-color: rgb(0, 129, 148);
 }
 .hero-link-tertiary:hover{
     text-decoration: underline;
 }
+.hero-social{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.social-link{
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  padding:.5rem .9rem;
+  border:1px solid rgba(148, 163, 184, 0.16);
+  border-radius:999px;
+  font-size:.9rem;
+  text-decoration:none;
+  color:rgb(154, 168, 199);
+}
+.social-link:hover{
+    color:rgb(103, 232, 249);
+    border-color:rgb(34, 211, 238)
+}
 .hero-image{
-    width: 25rem;
+    width:22rem;
     max-width:100%;
     object-fit:cover;
     border-radius: 50%;
-    border:4px solid rgb(0, 184, 212);
-    background-color: rgb(224, 247, 250);
+    border: 0;
     margin-top: -1.25rem;
     margin-right: 6.25rem;
     flex-shrink: 0;
     aspect-ratio:1;
-    order: 1;
- 
+    background:conic-gradient(from 200deg, rgb(34, 211, 238), rgb(139, 92, 246), rgb(34, 211, 238));
+    box-shadow:0 0 90px rgba(34, 211, 238, 0.35);
+    padding: 6px;
 }
+
 /*cards*/
 .grid{
     display:grid;
@@ -182,11 +245,17 @@ h2{
     grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))
 }
 .card{
-    background:rgb(248, 250, 252);
+    background:linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
     border:1px solid rgb(229, 231, 235);
     border-radius:12px;
     padding:1.25rem;
     transition: all 0.15s ease-in-out ;
+    transition:border-color .25s,transform .25s,box-shadow .25s;
+}
+.card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(34, 211, 238, 0.45);
+  box-shadow:0 12px 40px -16px rgba(34, 211, 238, 0.35);
 }
 .card h3{
     margin:0 0 .35rem;
@@ -199,15 +268,15 @@ h2{
     font-size:.95rem
 }
 .card-logo{
-    width:1.3rem;
-    height:1.3rem;
-    border-radius:7px;
-    background:rgb(14, 116, 144);
-    color: rgb(224, 247, 250);
+    width:1.6rem;
+    height:1.6rem;
+    border-radius: 7px;
+    background: rgb(203, 200, 200);
     display:flex;
     align-items:center;
     justify-content:center;
     margin-bottom:.8rem;
+    
 }
 .card:hover{
     transform: translateY(3px);
@@ -244,7 +313,8 @@ h2{
 .sub{
     color:rgb(224, 247, 250);
     font-size:.9rem;
-    margin:0}
+    margin:0
+}
 
 .icon{
     display:inline-flex;
@@ -306,7 +376,9 @@ h2{
     display:flex;
     flex-direction:column
 }
-
+.thumb{
+    background:linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(139, 92, 246, 0.26))
+}
 .project img{
     width: 400px;
     height: 400px;
@@ -331,26 +403,23 @@ h2{
     font-size:.85rem
 }
 .btn-line{
-    border:1px solid var(--line)
+    border:1px solid #e5e7eb
 }
 .btn-line:hover{
-    border-color:var(--accent)
+    border-color:#00b8d4
 }
 .more{
     margin-top:1.5rem
 }
 .more a{
-    color:var(--accent-ink);
+    color: #0f172a;
     text-decoration:none;font-weight:500
 }
 .more a:hover{
-    text-decoration:underline
+    text-decoration:underline;
 }
 
-.project img:hover{
-    
-    scale: 0.99;
-}
+
 /*contact*/
 .contact-card{
     display:flex;
@@ -359,21 +428,301 @@ h2{
     text-decoration:none
 }
 .contact-card:hover{
-    border-color:var(--accent)}
+    border-color:#00b8d4
+}
 .contact-card .icon{
     margin:0;
     flex:none
 }
 .contact-card strong{
     display:block;
-    font-size:.95rem}
+    font-size:.95rem
+}
 .contact-card span{
-    color:var(--muted);
+    color:#475569;
     font-size:.9rem;
     overflow-wrap:anywhere
 }
+.contact-form {
+  max-width: 32rem;
+  padding: 1.5rem;
+  margin-top: 2.5rem;
+}
+.contact-form:hover{
+    transform:none
+}
+.contact-form h3 {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
 
+.field {
+  margin-bottom: 1rem;
+}
 
+.field label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: 2px solid #0e7490;
+  outline-offset: 2px;
+  border-color: #0e7490;
+}
+
+.contact-form button {
+  cursor: pointer;
+}
+
+.form-status {
+  min-height: 1.5em;
+  margin-bottom: 0;
+}
+
+/*Footer*/
+footer{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:.5rem;
+  margin-top:4rem;
+  padding:1.5rem 0;
+  border-top:1px solid rgba(148, 163, 184, 0.16);
+  font-size:.9rem;
+  color:rgb(154, 168, 199);
+}
+/* responsive design */
+@media (max-width:700px){
+  .site-header{
+    padding:.75rem 1rem
+}
+  .main-content{
+    padding:0 1rem
+}
+  section{
+    padding-top:3.5rem
+}
+  .hero-container{
+    flex-direction:column
+}
+  .hero-image{
+    order:-1;width:14rem;margin:0 auto
+}
+}
+
+/* dark.css - put this AFTER style.css
+   These rules only work when the page has data-theme="dark" */
+ 
+ 
+/* ---------- Toggle button (both themes) ---------- */
+ 
+.site-nav {
+  margin-left: auto;
+}
+ 
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 1px solid rgb(229, 231, 235);
+  border-radius: 50%;
+  background: transparent;
+  color: rgb(71, 85, 105);
+  cursor: pointer;
+}
+ 
+.theme-toggle:hover {
+  border-color: rgb(0, 184, 212);
+}
+ 
+/* light mode shows the moon, dark mode shows the sun */
+.sun-icon { display: none; }
+.moon-icon { display: block; }
+ 
+html[data-theme="dark"] .sun-icon { display: block; }
+html[data-theme="dark"] .moon-icon { display: none; }
+ 
+ 
+/* ---------- Page ---------- */
+ 
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+ 
+html[data-theme="dark"] body {
+  background-color: rgb(5, 8, 15);
+  color: rgb(232, 238, 252);
+  /* two soft glows in the corners */
+  background-image:
+    radial-gradient(50rem 35rem at 85% -10%, rgba(139, 92, 246, 0.22), transparent 60%),
+    radial-gradient(45rem 30rem at -10% 25%, rgba(34, 211, 238, 0.15), transparent 60%);
+  background-attachment: fixed;
+}
+ 
+ 
+/* ---------- Header ---------- */
+ 
+html[data-theme="dark"] .site-header {
+  background-color: rgb(5, 8, 15);
+  border-bottom-color: rgba(148, 163, 184, 0.2);
+  box-shadow: none;
+}
+ 
+html[data-theme="dark"] .nav-list,
+html[data-theme="dark"] .nav-link {
+  color: rgb(154, 168, 199);
+}
+ 
+html[data-theme="dark"] .nav-link:hover {
+  color: rgb(103, 232, 249);
+}
+ 
+html[data-theme="dark"] .theme-toggle {
+  border-color: rgba(148, 163, 184, 0.3);
+  color: rgb(232, 238, 252);
+}
+ 
+ 
+/* ---------- Text colors ---------- */
+ 
+/* soft gray for all the smaller paragraphs */
+html[data-theme="dark"] .hero-description,
+html[data-theme="dark"] .lead,
+html[data-theme="dark"] .about-text,
+html[data-theme="dark"] .card p,
+html[data-theme="dark"] .sub,
+html[data-theme="dark"] .contact-card span,
+html[data-theme="dark"] .field label,
+html[data-theme="dark"] .form-status,
+html[data-theme="dark"] footer {
+  color: rgb(154, 168, 199);
+}
+ 
+/* gradient headline */
+html[data-theme="dark"] .hero-title {
+  background: linear-gradient(100deg, rgb(255, 255, 255), rgb(103, 232, 249), rgb(167, 139, 250));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+ 
+html[data-theme="dark"] .pill {
+  background: rgba(34, 211, 238, 0.12);
+  color: rgb(103, 232, 249);
+}
+ 
+html[data-theme="dark"] .more a {
+  color: rgb(103, 232, 249);
+}
+ 
+ 
+/* ---------- Buttons ---------- */
+ 
+html[data-theme="dark"] .hero-link-primary {
+  background: linear-gradient(120deg, rgb(34, 211, 238), rgb(139, 92, 246));
+  border-color: transparent;
+  color: rgb(4, 18, 26);
+}
+ 
+html[data-theme="dark"] .hero-link-secondary,
+html[data-theme="dark"] .btn-line {
+  border-color: rgba(148, 163, 184, 0.3);
+  color: rgb(232, 238, 252);
+}
+ 
+html[data-theme="dark"] .hero-link-secondary:hover,
+html[data-theme="dark"] .btn-line:hover {
+  border-color: rgb(34, 211, 238);
+}
+ 
+html[data-theme="dark"] .hero-link-tertiary {
+  color: rgb(103, 232, 249);
+}
+ 
+ 
+/* ---------- Photo ---------- */
+ 
+html[data-theme="dark"] .hero-image {
+  border-color: rgb(34, 211, 238);
+  background-color: rgb(14, 42, 53);
+  box-shadow: 0 0 60px rgba(34, 211, 238, 0.3);
+}
+ 
+ 
+/* ---------- Cards, chips, form ---------- */
+ 
+html[data-theme="dark"] .card {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(148, 163, 184, 0.2);
+}
+ 
+html[data-theme="dark"] .card:hover {
+  border-color: rgb(34, 211, 238);
+}
+ 
+html[data-theme="dark"] .card-logo {
+  background-color: rgba(34, 211, 238, 0.15);
+  color: rgb(103, 232, 249);
+}
+ 
+html[data-theme="dark"] .chip {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(148, 163, 184, 0.2);
+}
+ 
+html[data-theme="dark"] .project img {
+  border-color: rgba(148, 163, 184, 0.25);
+}
+ 
+html[data-theme="dark"] .field input,
+html[data-theme="dark"] .field textarea {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(148, 163, 184, 0.3);
+  color: rgb(232, 238, 252);
+}
+ 
+html[data-theme="dark"] .form-status.error {
+  color: rgb(248, 113, 113);
+}
+ 
+ 
+/* ---------- Footer ---------- */
+ 
+html[data-theme="dark"] footer {
+  background-color: transparent;
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{
+    scroll-behavior:auto
+}
+  .hero-section .pill::before{
+    animation:none
+}
+  .card:hover,.hero-link-primary:hover{
+    transform:none
+}
+}
 
 
 
