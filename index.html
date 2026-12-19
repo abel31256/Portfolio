@@ -27,6 +27,7 @@
     <span>Projects</span></a></li>
       <li class="nav-item"><a class="nav-link" href="#contact"><i class="logo" data-lucide="mail" aria-hidden="true"></i>
     <span>Contact</span></a></li>
+    <button id="themeToggle">dark</button>
     </ul>
   </nav>
   
@@ -57,15 +58,15 @@
   <span>Download CV</span>
           </a>
         </div>
-        <ul>
-          <li><span>GitHub</span></li>
-          <li><span>Email</span></li>
-        </ul>
+          <ul class="hero-social" type="none">
+              <li><a class="social-link" href="https://github.com/abel31256/"><i class="logo" data-lucide="github" aria-hidden="true"></i><span>GitHub</span></a></li>
+              <li><a class="social-link" href="mailto:abeleya22@gmail.com"><i class="logo" data-lucide="mail" aria-hidden="true"></i><span>Email</span></a></li>
+           </ul>
       </div>
 
       <img
         class="hero-image"
-        src="photo_2026-12-06_11-07-56.jpg"
+        src="photo-no-background.png"
         alt="Portrait of Abel Eyayu"
       >
     </div>
@@ -133,7 +134,7 @@
               <span class="icon icon-cpp"> C++</span>
               c++</span>
             <span class="chip">
-              <span class="icon icon-java"></span>  Java</span>
+              <img class="icon icon-java" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt=""> Java</span>
           </div>
         </div>
 
@@ -189,17 +190,7 @@
        <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
         <div class="project-links"><a class="btn hero-link-primary" href="#">Live demo</a><a class="btn btn-line" href="#">Code</a></div>
       </div>
-     <div class="card project">
-         <div class="thumb">
-          <img src="" alt="">
-         </div>
-         <div class="project-body">
-          <h3></h3>
-          <p></p>
-        </div>
-        <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
-        <div class="project-links"><a class="btn hero-link-primary" href="#">Live demo</a><a class="btn btn-line" href="#">Code</a></div>
-      </div>
+    
     </div>
     <p class="more"><a href="#">See more on GitHub</a></p>
   </section>
@@ -210,17 +201,17 @@
                <p class="lead">Have a question or want to say hi? Send me a message and I’ll reply as soon as I can.</p>
       
       <div class="grid grid-2">
-          <a class="card contact-card" href="mailto:you@example.com">
+          <a class="card contact-card" href="mailto:abeleya22@egmail.com">
        
-        <div><strong>Email</strong><span>you@example.com</span></div>
+        <div><strong>Email</strong><span>abeleya22@egmail.com</span></div>
       </a>
-       <a class="card contact-card" href="https://github.com/">
+       <a class="card contact-card" href="https://github.com/abel31256">
        
-        <div><strong>GitHub</strong><span>github.com/your-username</span></div>
+        <div><strong>GitHub</strong><span>github.com/abel31256</span></div>
       </a>
-       <a class="card contact-card" href="https://www.linkedin.com/">
+       <a class="card contact-card" href="https://www.linkedin.com/in/abel-eyayu-7a9900449">
         
-        <div><strong>LinkedIn</strong><span>linkedin.com/in/your-name</span></div>
+        <div><strong>LinkedIn</strong><span>linkedin.com/in/abel-eyayu-7a9900449</span></div>
       </a>
 
       </div>
@@ -233,11 +224,36 @@
       <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
     </form>
       </section>
+      <footer>
+        <div></div>
+      </footer>
     </main>
 
 
     <script>
   lucide.createIcons();
+
+
+const button = document.getElementById("themeToggle");
+const html = document.documentElement;
+
+// 1. When the page opens, use the theme the visitor picked last time
+const saved = localStorage.getItem("theme");
+if (saved === "dark") {
+  html.setAttribute("data-theme", "dark");
+}
+
+// 2. When the button is clicked, switch the theme
+button.addEventListener("click", function () {
+  if (html.getAttribute("data-theme") === "dark") {
+    html.removeAttribute("data-theme");
+    localStorage.setItem("theme", "light");
+  } else {
+    html.setAttribute("data-theme", "dark");
+    localStorage.setItem("theme", "dark");
+  }
+});
+
 </script>
 
 </body>
