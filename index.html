@@ -159,7 +159,7 @@
      
       <div class="card project">
         <div class="thumb">
-          <img src="Screenshot 2026-12-12 131215.png" alt="">
+          <img src="IMG_20261216_101225_275.jpg" alt="">
         </div>
         <div class="project-body">
           <h3>Simple Calculator</h3>
@@ -170,7 +170,7 @@
       </div>
        <div class="card project">
         <div class="thumb">
-          <img src="Screenshot 2026-12-04 211421.png" alt="">
+          <img src="IMG_20261216_101225_146.jpg" alt="">
         </div>
         <div class="project-body">
           <h3>Rock Paper Scissors</h3>
@@ -201,7 +201,7 @@
                <p class="lead">Have a question or want to say hi? Send me a message and I’ll reply as soon as I can.</p>
       
       <div class="grid grid-2">
-          <a class="card contact-card" href="mailto:abeleya22@egmail.com">
+          <a class="card contact-card" href="mailto:abeleya22@gmail.com">
        
         <div><strong>Email</strong><span>abeleya22@egmail.com</span></div>
       </a>
@@ -224,9 +224,23 @@
       <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
     </form>
       </section>
-      <footer>
-        <div></div>
-      </footer>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <p class="footer-name">Abel Eyayu</p>
+          <p>Software engineering student in Bahir Dar.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="https://github.com/abel31256">GitHub</a>
+          <a href="https://www.linkedin.com/in/abel-eyayu-7a9900449">LinkedIn</a>
+          <a href="mailto:abeleya22@gmail.com">Email</a>
+        </nav>
+      </div>
+      <div class="footer-inner footer-bottom">
+        <p>© <span id="year">2026</span> Abel Eyayu</p>
+        <a href="#home">Back to top</a>
+      </div>
+    </footer>
     </main>
 
 
@@ -253,6 +267,45 @@ button.addEventListener("click", function () {
     localStorage.setItem("theme", "dark");
   }
 });
+const header = document.getElementById("header");
+const navLinks = document.querySelectorAll(".nav-link");
+const sections = document.querySelectorAll("main section[id]");
+
+function updateActiveLink() {
+  const line = header.offsetHeight + 120; // point below the header
+  let current = sections[0].id;
+
+  sections.forEach(function (section) {
+    if (section.getBoundingClientRect().top <= line) {
+      current = section.id;
+    }
+  });
+
+  // at the very bottom, always highlight the last section
+  const page = document.documentElement;
+  if (window.innerHeight + window.scrollY >= page.scrollHeight - 2) {
+    current = sections[sections.length - 1].id;
+  }
+
+  navLinks.forEach(function (link) {
+    const isActive = link.getAttribute("href") === "#" + current;
+    link.classList.toggle("active", isActive);
+    if (isActive) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+}
+
+window.addEventListener("scroll", updateActiveLink, { passive: true });
+window.addEventListener("resize", updateActiveLink);
+window.addEventListener("load", updateActiveLink);
+updateActiveLink();
+</script>
+
+</body>
+</html>
 
 </script>
 
