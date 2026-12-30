@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>ABEL Eyayu Portfolio</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -215,15 +215,24 @@
       </a>
 
       </div>
-      <form class="card contact-form" id="contactForm" novalidate>
-      <h3>Send me a message</h3>
-      <div class="field"><label for="cf-name">Name</label><input id="cf-name" type="text" autocomplete="name" required></div>
-      <div class="field"><label for="cf-email">Your email</label><input id="cf-email" type="email" autocomplete="email" required></div>
-      <div class="field"><label for="cf-msg">Message</label><textarea id="cf-msg" rows="5" required></textarea></div>
-      <button class="btn hero-link-primary" type="submit">Send message</button>
-      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-    </form>
-      </section>
+      <form class="card contact-form" id="contactForm" action="processdata.php" method="post" novalidate>
+          <h3>Send me a message</h3>
+          <div class="field">
+              <label for="cf-name">Name</label>
+              <input id="cf-name" type="text" autocomplete="name" name="name" required>
+          </div>
+          <div class="field">
+              <label for="cf-email">Your email</label>
+              <input id="cf-email" type="email" autocomplete="email" name="email" required>
+          </div>
+          <div class="field">
+              <label for="cf-msg">Message</label>
+              <textarea id="cf-msg" rows="5" name="message" required></textarea>
+          </div>
+          <button class="btn hero-link-primary" type="submit">Send message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+       </form>
+     </section>
     <footer class="site-footer">
       <div class="footer-inner">
         <div>
