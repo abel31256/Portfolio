@@ -1,30 +1,43 @@
- lucide.createIcons();
-
-
-const button = document.getElementById("themeToggle");
-const html = document.documentElement;
-
-// 1. When the page opens, use the theme the visitor picked last time
-const saved = localStorage.getItem("theme");
-if (saved === "dark") {
-  html.setAttribute("data-theme", "dark");
-}
-
-// 2. When the button is clicked, switch the theme
-button.addEventListener("click", function () {
-  if (html.getAttribute("data-theme") === "dark") {
-    html.removeAttribute("data-theme");
-    localStorage.setItem("theme", "light");
-  } else {
-    html.setAttribute("data-theme", "dark");
-    localStorage.setItem("theme", "dark");
-  }
-});
+// ===== Elements =====
+const root = document.documentElement;
 const header = document.getElementById("header");
+const themeButton = document.getElementById("themeToggle");
 const navLinks = document.querySelectorAll(".nav-link");
 const sections = document.querySelectorAll("main section[id]");
+const rotatingText = document.getElementById("rotatingText");
 
-function updateActiveLink() {
+// ===== Icons =====
+function initIcons() {
+  if (window.lucide) {
+    lucide.createIcons();
+  }
+}
+
+// ===== Theme (light / dark) =====
+function setTheme(theme) {
+  const isDark = theme === "dark";
+
+  if (isDark) {
+    root.setAttribute("data-theme", "dark");
+  } else {
+    root.removeAttribute("data-theme");
+  }
+
+  themeButton.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+}
+
+function initTheme() {
+  setTheme(localStorage.getItem("theme"));
+
+  themeButton.addEventListener("click", function () {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    setTheme(next);
+    localStorage.setItem("theme", next);
+  });
+}
+
+// ===== Active nav link =====
+function getCurrentSectionId() {
   const line = header.offsetHeight + 120; // point below the header
   let current = sections[0].id;
 
@@ -35,14 +48,20 @@ function updateActiveLink() {
   });
 
   // at the very bottom, always highlight the last section
-  const page = document.documentElement;
-  if (window.innerHeight + window.scrollY >= page.scrollHeight - 2) {
+  if (window.innerHeight + window.scrollY >= root.scrollHeight - 2) {
     current = sections[sections.length - 1].id;
   }
+
+  return current;
+}
+
+function updateActiveLink() {
+  const current = getCurrentSectionId();
 
   navLinks.forEach(function (link) {
     const isActive = link.getAttribute("href") === "#" + current;
     link.classList.toggle("active", isActive);
+
     if (isActive) {
       link.setAttribute("aria-current", "location");
     } else {
@@ -51,7 +70,40 @@ function updateActiveLink() {
   });
 }
 
-window.addEventListener("scroll", updateActiveLink, { passive: true });
-window.addEventListener("resize", updateActiveLink);
-window.addEventListener("load", updateActiveLink);
-updateActiveLink();
+function initNavigation() {
+  window.addEventListener("scroll", updateActiveLink, { passive: true });
+  window.addEventListener("resize", updateActiveLink);
+  window.addEventListener("load", updateActiveLink);
+  updateActiveLink();
+}
+
+// ===== Hero sentence that fades in and out =====
+const sentences = [
+  "Currently learning, one bug at a time.",
+  "Building small things to get better.",
+  "Always curious about how software works."
+];
+
+function initRotatingText() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return; // keep the first sentence still
+  }
+
+  let index = 0;
+
+  setInterval(function () {
+    rotatingText.classList.add("hidden");
+
+    setTimeout(function () {
+      index = (index + 1) % sentences.length;
+      rotatingText.textContent = sentences[index];
+      rotatingText.classList.remove("hidden");
+    }, 600); // matches the CSS fade time
+  }, 3500);
+}
+
+// ===== Start =====
+initIcons();
+initTheme();
+initNavigation();
+initRotatingText();
